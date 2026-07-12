@@ -17,6 +17,10 @@ app.use(cors({
 }));
 app.use(express.json());
 
+app.get('/health', (req, res) => {
+  res.json({ ok: true });
+});
+
 const PASSWORD = process.env.PASSWORD || 'kitchen123';
 let foodItems = [
   { id: 1, name: 'Pastitsio', count: 0 },
@@ -30,7 +34,7 @@ let foodItems = [
   { id: 9, name: 'Orzo Pasta', count: 0 },
   { id: 10, name: 'Fish - Plaki', count: 0 }
 ];
-let nextId = 3;
+let nextId = 11;
 
 // Simple session (not secure)
 let sessions = new Set();
