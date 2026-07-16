@@ -38,7 +38,7 @@ const DisplayBoard: React.FC = () => {
   return (
     <div className="h-screen bg-gradient-to-br from-gray-900 to-gray-700 flex flex-col p-4 overflow-hidden">
       <h1 className="text-6xl font-extrabold text-white text-center drop-shadow-lg flex-shrink-0 mb-2">
-        Available Food
+        Inventory
       </h1>
       <div
         className="
