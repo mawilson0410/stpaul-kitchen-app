@@ -31,8 +31,8 @@ let foodItems = [
   { id: 6, name: 'Rice', count: 0 },
   { id: 7, name: 'Beans', count: 0 },
   { id: 8, name: 'Dolmades', count: 0 },
-  { id: 9, name: 'Orzo Pasta', count: 0 },
-  { id: 10, name: 'Fish - Plaki', count: 0 }
+  { id: 9, name: 'Fish - Plaki', count: 0 },
+  { id: 10, name: 'V Moussaka', count: 0 }
 ];
 let nextId = 11;
 

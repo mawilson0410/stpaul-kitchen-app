@@ -4,6 +4,7 @@ import { getFood, addFood, updateFood, deleteFood } from '../api';
 import socket from '../socket';
 import type { FoodItem } from '../types';
 import Footer from '../components/Footer';
+import FoodIcon from '../components/FoodIcon';
 
 const Editor: React.FC = () => {
   const [food, setFood] = useState<FoodItem[]>([]);
@@ -50,7 +51,8 @@ const Editor: React.FC = () => {
           </div>
           <ul className="divide-y">
             {food.map(item => (
-              <li key={item.id} className="flex items-center py-3">
+              <li key={item.id} className="flex items-center gap-3 py-3">
+                <FoodIcon name={item.name} size="sm" />
                 <span className="flex-1 text-lg">{item.name}</span>
                 <button
                   className="text-red-500 text-2xl px-2"

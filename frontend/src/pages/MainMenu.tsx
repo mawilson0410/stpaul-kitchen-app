@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Footer from '../components/Footer';
+import KostaBouncer from '../components/KostaBouncer';
+import { useKostaMode } from '../context/KostaModeContext';
 
 const MainMenu: React.FC = () => {
   const navigate = useNavigate();
   const [showHelp, setShowHelp] = useState(false);
+  const { kostaMode, toggleKostaMode } = useKostaMode();
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -12,9 +15,10 @@ const MainMenu: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-greek-blue-gradient">
+    <div className="min-h-screen flex flex-col bg-greek-blue-gradient relative overflow-hidden">
+      {kostaMode && <KostaBouncer />}
       <div className="flex-1 flex items-center justify-center">
-        <div className="bg-white rounded-xl shadow-lg p-10 w-full max-w-md flex flex-col gap-6 items-center relative">
+        <div className="bg-white rounded-xl shadow-lg p-10 w-full max-w-md flex flex-col gap-6 items-center relative z-10">
           <h2 className="text-3xl font-bold mb-2 text-center leading-tight">St. Paul Festival Kitchen Food Dashboard</h2>
           <button
             className="w-full py-4 bg-green-500 text-white rounded-lg text-xl font-semibold hover:bg-green-600 transition"
@@ -41,7 +45,7 @@ const MainMenu: React.FC = () => {
             Logout
           </button>
           {showHelp && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 p-4">
               <div className="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full relative">
                 <button
                   className="absolute top-2 right-2 text-gray-500 hover:text-gray-800 text-2xl font-bold"
@@ -59,6 +63,17 @@ const MainMenu: React.FC = () => {
                   <li>Text Mike at 216-213-5989 if you need help.</li>
                   <li>Click <b>Logout</b> to sign out when done.</li>
                 </ul>
+                <button
+                  type="button"
+                  onClick={toggleKostaMode}
+                  className={`mt-6 w-full py-2 rounded-lg text-sm font-bold tracking-wide transition ${
+                    kostaMode
+                      ? 'bg-orange-500 text-white hover:bg-orange-600'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  {kostaMode ? 'DEACTIVATE KOSTA MODE' : 'ACTIVATE KOSTA MODE'}
+                </button>
               </div>
             </div>
           )}
